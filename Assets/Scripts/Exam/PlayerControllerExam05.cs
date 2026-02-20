@@ -11,7 +11,7 @@ public class PlayerControllerExam05 : MonoBehaviour
     // Exam 05 ...
     public int maxBulletCount = 10;
     public int currentBullet;
-    public float bulletRegenerateCooldown = 1f;
+    public float bulletRegenerateCooldown;
 
 
     // ...
@@ -45,8 +45,18 @@ public class PlayerControllerExam05 : MonoBehaviour
 
         
         Shoot();
-      
-        
+        if (Time.time >= bulletRegenerateCooldown)
+        {
+            if (currentBullet < maxBulletCount)
+            {
+                currentBullet++;
+                bulletRegenerateCooldown = Time.time + 5f;
+                Debug.Log("Reloading");
+            }
+
+
+        }
+
 
     }
     void Shoot()
@@ -62,16 +72,7 @@ public class PlayerControllerExam05 : MonoBehaviour
                 Instantiate(projectilePrefab, transform.position, transform.rotation);
                 currentBullet--;
 
-                if (Time.deltaTime >= bulletRegenerateCooldown)
-                {
-                    if (currentBullet < maxBulletCount)
-                    {
-                        currentBullet++;
-                        Debug.Log("Reloading");
-                    }
-
-
-                }
+                
 
             }
             else
